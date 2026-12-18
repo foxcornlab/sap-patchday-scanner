@@ -4,7 +4,7 @@ Local triage for the `SAP November 2026 Patch Day` batch: four flaws, each rated
 
 ## `The flaws`
 
-`SAP` published the batch on `10 November 2026` as part of its monthly `Security Patch Day`: `35` new notes, `four` of them `HotNews` at the maximum score. `Onapsis Research Labs` found three of the four and gave `SAP` a working exploit for `ICM2SHELL` and an end-to-end proof of concept for `PROXYGATE`. No exploitation in the wild had been observed as of `10 November 2026`, and none of the four is in `CISA KEV`. That is not a reason to wait: the exploits exist, the flaws are pre-authentication, and the components they hit face the network by design.
+`SAP` published the batch on `10 November 2026` as part of its monthly `Security Patch Day`: `35` new notes, `four` of them `HotNews` at the maximum score. `Onapsis Research Labs` found three of the four and gave `SAP` a working exploit for `ICM2SHELL` and an end-to-end proof of concept for `PROXYGATE`. No exploitation in the wild had been observed as of `10 November 2026`. That changed in `December`: `Onapsis` detected exploitation of `CVE-2026-120017` in the second week of `December 2026` — automated, purpose-built user agents downloading `/sap/saml2/sp/metadata`, requesting the `Fiori` launchpad, then sending unsigned, unsolicited `SAML` responses to `/sap/saml2/sp/acs/<client>` naming `DDIC` and `SAP*` — and `CISA` added it to `KEV` on `16 December 2026` with a `19 December` federal due date. The other three are not in `KEV` as of `18 December 2026`. No public `PoC` for `CVE-2026-120017` was known as of `16 December 2026`; the fix is `SAP` note `3849308`, with no workaround. That is not a reason to wait: the exploits exist, the flaws are pre-authentication, and the components they hit face the network by design.
 
 - `CVE-2026-76964` (`ICM2SHELL`, `ICM`) and `CVE-2026-89126` (`ICM2SHELL`, `Web Dispatcher`): a heap out-of-bounds write in the kernel code that reassembles fragmented `WebSocket` messages. An unauthenticated attacker with network access to the `HTTP/HTTPS` port runs operating system commands as `<sid>adm`. `WebSocket` support is on by default, so a system is exposed even if nothing uses it, and the same flaw reliably crashes the `ICM` or `Web Dispatcher` with a single connection.
 - `CVE-2026-89103` (`PROXYGATE`, `SAP Gateway`): broken access control in the gateway's proxy list. An unauthenticated attacker is treated as one of the system's own application servers and can run operating system commands as `<sid>adm`. It does not depend on a weak `secinfo` or `reginfo`: those two lists play no part in stopping it. The one list that matters is `prxyinfo`.
@@ -83,6 +83,8 @@ Find your kernel patch level in transaction `SM51`, from `disp+work -v` on the h
 - `The Hacker News`, `SAP Patches Four CVSS 10.0 Flaws`, `10 November 2026`: the four notes, affected versions, `SAML2` scope
 - `RedRays`, `Patch Day November 2026` and the per-note analyses (`3778530`, `3798345`, `3849308`), `10 November 2026`: note contents reviewed in `SAP for Me`, `SAML2` checks
 - `BleepingComputer`, `SAP patches ICM2SHELL and PROXYGATE maximum severity flaws`, `10 November 2026`
+- `Onapsis`, `CVE-2026-120017: SAP NetWeaver SAML 2.0 Auth Bypass Exploited`, `December 2026`: second-week-of-`December` exploitation, the metadata/`Fiori`/`ACS` sequence, `DDIC`/`SAP*`, note `3849308`
+- `The Hacker News`, `Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw`, `16 December 2026`, and `CISA KEV` (`CVE-2026-120017` added `16 December 2026`, due `19 December 2026`)
 
 ## `Thanks to`
 
